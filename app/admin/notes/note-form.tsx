@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Post } from "@/lib/content/types";
-import { buttonClass, inputClass } from "@/lib/ui";
+import { buttonClass, inputClass, selectClass } from "@/lib/ui";
 
 export function NoteForm({
   action,
@@ -39,7 +39,7 @@ export function NoteForm({
         </label>
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-neutral-500">Status</span>
-          <select name="status" defaultValue={post?.status ?? "draft"} className={inputClass}>
+          <select name="status" defaultValue={post?.status ?? "draft"} className={selectClass}>
             <option value="draft">draft</option>
             <option value="published">published</option>
           </select>

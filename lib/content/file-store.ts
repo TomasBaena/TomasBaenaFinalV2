@@ -138,5 +138,29 @@ export async function createFileStore(): Promise<ContentStore> {
         return media;
       });
     },
+
+    deleteMedia(id) {
+      return exclusive(async () => {
+        const snapshot = await read();
+        snapshot.media = snapshot.media.filter((item) => item.id !== id);
+
+        // Scrub references embedded in posts so albums stay consistent.
+        for (const post of snapshot.posts) {
+          if (post.cover?.id === id) post.cover = null;
+          if (post.picture) {
+            post.picture.photos = post.picture.photos.filter((photo) => photo.id !== id);
+            if (post.picture.cover.id === id) {
+              if (post.picture.photos[0]) {
+                post.picture.cover = post.picture.photos[0];
+              } else {
+                post.picture = undefined;
+              }
+            }
+          }
+        }
+
+        await write(snapshot);
+      });
+    },
   };
 }

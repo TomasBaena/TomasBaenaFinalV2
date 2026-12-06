@@ -21,8 +21,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <Link href="/admin/notes" className="text-neutral-600 hover:underline dark:text-neutral-400">
           Notes
         </Link>
-        <Link href="/admin/pictures" className="text-neutral-600 hover:underline dark:text-neutral-400">
-          Pictures
+        <Link href="/admin/photos" className="text-neutral-600 hover:underline dark:text-neutral-400">
+          Photos
         </Link>
         <Link href="/admin/media" className="text-neutral-600 hover:underline dark:text-neutral-400">
           Media

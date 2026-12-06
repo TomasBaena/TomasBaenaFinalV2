@@ -36,3 +36,9 @@ export async function addMediaFromUrl(formData: FormData): Promise<void> {
 
   redirect("/admin/media");
 }
+
+export async function deleteMedia(id: string): Promise<void> {
+  await requireOwner();
+  await (await getStore()).deleteMedia(id);
+  redirect("/admin/media");
+}

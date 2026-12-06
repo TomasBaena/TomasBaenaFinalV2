@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Media, Post } from "@/lib/content/types";
-import { buttonClass, inputClass } from "@/lib/ui";
+import { buttonClass, inputClass, selectClass } from "@/lib/ui";
 
 export function PictureForm({
   action,
@@ -25,10 +25,15 @@ export function PictureForm({
       </div>
 
       <label className="flex flex-col gap-1 text-sm">
-        <span className="text-neutral-500">Image</span>
-        <select name="mediaId" required defaultValue={post?.picture?.media.id ?? ""} className={inputClass}>
+        <span className="text-neutral-500">Cover</span>
+        <select
+          name="coverMediaId"
+          required
+          defaultValue={post?.picture?.cover.id ?? ""}
+          className={selectClass}
+        >
           <option value="" disabled>
-            Choose an image
+            Choose a cover
           </option>
           {media.map((item) => (
             <option key={item.id} value={item.id}>
@@ -57,7 +62,7 @@ export function PictureForm({
         </label>
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-neutral-500">Status</span>
-          <select name="status" defaultValue={post?.status ?? "draft"} className={inputClass}>
+          <select name="status" defaultValue={post?.status ?? "draft"} className={selectClass}>
             <option value="draft">draft</option>
             <option value="published">published</option>
           </select>
@@ -68,7 +73,7 @@ export function PictureForm({
         <button type="submit" className={buttonClass}>
           Save
         </button>
-        <Link href="/admin/pictures" className="text-sm text-neutral-500 hover:underline">
+        <Link href="/admin/photos" className="text-sm text-neutral-500 hover:underline">
           Cancel
         </Link>
       </div>

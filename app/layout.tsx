@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: "Tomas Baena",
     template: "%s — Tomas Baena",
   },
-  description: "Projects, notes, and pictures.",
+  description: "Projects, notes, and photos.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

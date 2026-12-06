@@ -3,7 +3,7 @@ import { getStore } from "@/lib/content";
 
 export default async function AdminDashboard() {
   const store = await getStore();
-  const [projects, notes, pictures, media] = await Promise.all([
+  const [projects, notes, photos, media] = await Promise.all([
     store.listPosts({ kind: "project" }),
     store.listPosts({ kind: "note" }),
     store.listPosts({ kind: "picture" }),
@@ -22,9 +22,9 @@ export default async function AdminDashboard() {
       published: notes.filter((post) => post.status === "published").length,
     },
     {
-      label: "Pictures",
-      total: pictures.length,
-      published: pictures.filter((post) => post.status === "published").length,
+      label: "Photos",
+      total: photos.length,
+      published: photos.filter((post) => post.status === "published").length,
     },
   ];
 

@@ -1,6 +1,6 @@
 import { getStore } from "@/lib/content";
 import { buttonClass, inputClass } from "@/lib/ui";
-import { addMediaFromUrl } from "./actions";
+import { addMediaFromUrl, deleteMedia } from "./actions";
 
 export default async function MediaPage() {
   const media = await getStore().then((store) => store.listMedia());
@@ -24,6 +24,11 @@ export default async function MediaPage() {
             <span className="text-neutral-500">
               {item.width}×{item.height} · {item.mimeType}
             </span>
+            <form action={deleteMedia.bind(null, item.id)}>
+              <button type="submit" className="text-xs text-red-600 hover:underline dark:text-red-400">
+                Delete
+              </button>
+            </form>
           </li>
         ))}
       </ul>

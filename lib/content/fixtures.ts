@@ -118,7 +118,7 @@ export const seedPosts: Post[] = [
     updatedAt: "2026-08-19T10:00:00.000Z",
     tags: [],
     cover: null,
-    picture: { media: seedMedia[1], takenAt: "2026-08-18T00:00:00.000Z", location: "Lisbon" },
+    picture: { cover: seedMedia[1], photos: [seedMedia[1], seedMedia[2], seedMedia[3]], takenAt: "2026-08-18T00:00:00.000Z", location: "Lisbon" },
   },
   {
     id: "post_cold-morning",
@@ -133,7 +133,7 @@ export const seedPosts: Post[] = [
     updatedAt: "2026-07-03T10:00:00.000Z",
     tags: [],
     cover: null,
-    picture: { media: seedMedia[2], takenAt: "2026-07-02T00:00:00.000Z", location: "Porto" },
+    picture: { cover: seedMedia[2], photos: [seedMedia[2], seedMedia[3]], takenAt: "2026-07-02T00:00:00.000Z", location: "Porto" },
   },
   {
     id: "post_concrete-sky",
@@ -148,7 +148,7 @@ export const seedPosts: Post[] = [
     updatedAt: "2026-05-12T10:00:00.000Z",
     tags: [],
     cover: null,
-    picture: { media: seedMedia[3], takenAt: "2026-05-11T00:00:00.000Z", location: "Berlin" },
+    picture: { cover: seedMedia[3], photos: [seedMedia[3], seedMedia[4], seedMedia[1]], takenAt: "2026-05-11T00:00:00.000Z", location: "Berlin" },
   },
   {
     id: "post_window-light",
@@ -163,6 +163,6 @@ export const seedPosts: Post[] = [
     updatedAt: "2026-03-10T10:00:00.000Z",
     tags: [],
     cover: null,
-    picture: { media: seedMedia[4], takenAt: "2026-03-09T00:00:00.000Z", location: "Home" },
+    picture: { cover: seedMedia[4], photos: [seedMedia[4], seedMedia[1]], takenAt: "2026-03-09T00:00:00.000Z", location: "Home" },
   },
 ];

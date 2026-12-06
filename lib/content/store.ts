@@ -19,4 +19,5 @@ export interface ContentStore {
   deletePost(id: string): Promise<void>;
   listMedia(): Promise<Media[]>;
   createMedia(input: Omit<Media, "id">): Promise<Media>;
+  deleteMedia(id: string): Promise<void>;
 }

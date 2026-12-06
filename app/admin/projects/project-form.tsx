@@ -4,6 +4,9 @@ import type { Post } from "@/lib/content/types";
 const inputClass =
   "rounded border border-neutral-300 bg-transparent px-3 py-1.5 text-sm dark:border-neutral-700";
 
+const selectClass =
+  "rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100";
+
 export function ProjectForm({
   action,
   post,
@@ -57,7 +60,7 @@ export function ProjectForm({
         </label>
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-neutral-500">Status</span>
-          <select name="status" defaultValue={post?.status ?? "draft"} className={inputClass}>
+          <select name="status" defaultValue={post?.status ?? "draft"} className={selectClass}>
             <option value="draft">draft</option>
             <option value="published">published</option>
           </select>

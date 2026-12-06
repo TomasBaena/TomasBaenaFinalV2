@@ -1,5 +1,5 @@
 {
-  "id": "c9bf7946-60d1-4324-98bb-2bd66a753680",
+  "id": "51f7904d-de04-45b2-8191-6add30d65945",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -203,6 +203,89 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.picture_photos": {
+      "name": "picture_photos",
+      "schema": "",
+      "columns": {
+        "picture_post_id": {
+          "name": "picture_post_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "media_id": {
+          "name": "media_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "picture_photos_picture_idx": {
+          "name": "picture_photos_picture_idx",
+          "columns": [
+            {
+              "expression": "picture_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "picture_photos_picture_post_id_pictures_post_id_fk": {
+          "name": "picture_photos_picture_post_id_pictures_post_id_fk",
+          "tableFrom": "picture_photos",
+          "tableTo": "pictures",
+          "columnsFrom": [
+            "picture_post_id"
+          ],
+          "columnsTo": [
+            "post_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "picture_photos_media_id_media_id_fk": {
+          "name": "picture_photos_media_id_media_id_fk",
+          "tableFrom": "picture_photos",
+          "tableTo": "media",
+          "columnsFrom": [
+            "media_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "picture_photos_picture_post_id_media_id_pk": {
+          "name": "picture_photos_picture_post_id_media_id_pk",
+          "columns": [
+            "picture_post_id",
+            "media_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.pictures": {
       "name": "pictures",
       "schema": "",
@@ -213,8 +296,8 @@
           "primaryKey": true,
           "notNull": true
         },
-        "media_id": {
-          "name": "media_id",
+        "cover_media_id": {
+          "name": "cover_media_id",
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
@@ -247,12 +330,12 @@
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
-        "pictures_media_id_media_id_fk": {
-          "name": "pictures_media_id_media_id_fk",
+        "pictures_cover_media_id_media_id_fk": {
+          "name": "pictures_cover_media_id_media_id_fk",
           "tableFrom": "pictures",
           "tableTo": "media",
           "columnsFrom": [
-            "media_id"
+            "cover_media_id"
           ],
           "columnsTo": [
             "id"

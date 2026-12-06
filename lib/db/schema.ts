@@ -98,12 +98,29 @@ export const pictures = pgTable("pictures", {
   postId: uuid("post_id")
     .primaryKey()
     .references(() => posts.id, { onDelete: "cascade" }),
-  mediaId: uuid("media_id")
+  coverMediaId: uuid("cover_media_id")
     .notNull()
     .references(() => media.id, { onDelete: "restrict" }),
   takenAt: timestamp("taken_at", { withTimezone: true }),
   location: text("location"),
 });
+
+export const picturePhotos = pgTable(
+  "picture_photos",
+  {
+    picturePostId: uuid("picture_post_id")
+      .notNull()
+      .references(() => pictures.postId, { onDelete: "cascade" }),
+    mediaId: uuid("media_id")
+      .notNull()
+      .references(() => media.id, { onDelete: "restrict" }),
+    position: integer("position").notNull().default(0),
+  },
+  (t) => [
+    primaryKey({ columns: [t.picturePostId, t.mediaId] }),
+    index("picture_photos_picture_idx").on(t.picturePostId),
+  ],
+);
 
 export const tags = pgTable("tags", {
   id: uuid("id").primaryKey().defaultRandom(),

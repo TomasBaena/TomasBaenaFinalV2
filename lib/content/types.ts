@@ -22,7 +22,10 @@ export interface ProjectMeta {
 export interface PictureMeta {
   takenAt: string | null;
   location: string | null;
-  media: Media;
+  /** Cover shown on the album card. */
+  cover: Media;
+  /** Photos in the album, in display order. */
+  photos: Media[];
 }
 
 /**
