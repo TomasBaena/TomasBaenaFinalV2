@@ -53,7 +53,7 @@ const hero: ModelDef = {
 
 // A flat "plane" of models. Each one is a portal to a different page.
 const models: ModelDef[] = [
-  { id: "brain", src: "/models/brain.glb", url: "/ideas", position: [0, 0, 0], scale: 0.85, spinSpeed: 0.5, rotation: [0, 0, 0], label: "Notes", glow: "#ec4899" },
+  { id: "brain", src: "/models/brain.glb", url: "/notes", position: [0, 0, 0], scale: 0.85, spinSpeed: 0.5, rotation: [0, 0, 0], label: "Notes", glow: "#ec4899" },
   { id: "pictures", src: "/models/camera.glb", url: "/pictures", position: [2.2, 0, -4.0], scale: 0.85, spinSpeed: -0.35, rotation: [-0.18, Math.PI + 0.5, -0.2], glow: "#22d3ee", label: "Pictures" },
 ];
 

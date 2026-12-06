@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Post } from "@/lib/content/types";
 import { buttonClass, inputClass } from "@/lib/ui";
 
-export function IdeaForm({
+export function NoteForm({
   action,
   post,
 }: {
@@ -50,7 +50,7 @@ export function IdeaForm({
         <button type="submit" className={buttonClass}>
           Save
         </button>
-        <Link href="/admin/ideas" className="text-sm text-neutral-500 hover:underline">
+        <Link href="/admin/notes" className="text-sm text-neutral-500 hover:underline">
           Cancel
         </Link>
       </div>

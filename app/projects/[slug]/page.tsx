@@ -1,7 +1,35 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getStore } from "@/lib/content";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await (await getStore()).getPostBySlug(slug);
+
+  if (!post || post.kind !== "project" || post.status !== "published") {
+    return { title: "Not found" };
+  }
+
+  const description = post.summary || "A project.";
+
+  return {
+    title: post.title,
+    description,
+    openGraph: {
+      title: post.title,
+      description,
+      type: "article",
+      publishedTime: post.publishedAt ?? undefined,
+      tags: post.tags,
+    },
+  };
+}
 
 export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   return (

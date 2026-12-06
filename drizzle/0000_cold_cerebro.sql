@@ -1,5 +1,5 @@
 CREATE TYPE "public"."comment_status" AS ENUM('pending', 'approved', 'spam');--> statement-breakpoint
-CREATE TYPE "public"."post_kind" AS ENUM('project', 'idea', 'picture');--> statement-breakpoint
+CREATE TYPE "public"."post_kind" AS ENUM('project', 'note', 'picture');--> statement-breakpoint
 CREATE TYPE "public"."post_status" AS ENUM('draft', 'published');--> statement-breakpoint
 CREATE TYPE "public"."user_role" AS ENUM('owner', 'reader');--> statement-breakpoint
 CREATE TABLE "comments" (

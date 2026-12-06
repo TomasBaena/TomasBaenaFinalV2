@@ -3,19 +3,19 @@ import { getStore } from "@/lib/content";
 import { buttonClass } from "@/lib/ui";
 
 export default async function AdminIdeasPage() {
-  const posts = await getStore().then((store) => store.listPosts({ kind: "idea" }));
+  const posts = await getStore().then((store) => store.listPosts({ kind: "note" }));
 
   return (
     <section className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Ideas</h1>
-        <Link href="/admin/ideas/new" className={buttonClass}>
-          New idea
+        <h1 className="text-2xl font-semibold tracking-tight">Notes</h1>
+        <Link href="/admin/notes/new" className={buttonClass}>
+          New note
         </Link>
       </div>
 
       {posts.length === 0 ? (
-        <p className="text-neutral-500">No ideas yet.</p>
+        <p className="text-neutral-500">No notes yet.</p>
       ) : (
         <table className="w-full text-left text-sm">
           <thead className="text-neutral-500">
@@ -30,7 +30,7 @@ export default async function AdminIdeasPage() {
             {posts.map((post) => (
               <tr key={post.id} className="border-b border-neutral-100 dark:border-neutral-900">
                 <td className="py-2 pr-6">
-                  <Link href={`/admin/ideas/${post.id}`} className="block max-w-[20rem] truncate hover:underline">
+                  <Link href={`/admin/notes/${post.id}`} className="block max-w-[20rem] truncate hover:underline">
                     {post.title}
                   </Link>
                 </td>

@@ -79,7 +79,7 @@ export const seedPosts: Post[] = [
   },
   {
     id: "post_why-this-site",
-    kind: "idea",
+    kind: "note",
     slug: "why-this-site",
     title: "Why this site exists",
     summary: "Writing things down is the only reliable way to notice what I actually think.",
@@ -93,7 +93,7 @@ export const seedPosts: Post[] = [
   },
   {
     id: "post_small-tools",
-    kind: "idea",
+    kind: "note",
     slug: "small-tools",
     title: "Small tools beat big platforms",
     summary: "The useful part of most products is one screen, one job, one file.",

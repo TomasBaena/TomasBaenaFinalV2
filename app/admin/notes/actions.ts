@@ -20,7 +20,7 @@ function list(value: FormDataEntryValue | null): string[] {
     .filter(Boolean);
 }
 
-function parseIdea(formData: FormData) {
+function parseNote(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const rawSlug = String(formData.get("slug") ?? "").trim();
 
@@ -34,26 +34,26 @@ function parseIdea(formData: FormData) {
   };
 }
 
-export async function createIdea(formData: FormData): Promise<void> {
+export async function createNote(formData: FormData): Promise<void> {
   await requireOwner();
-  const input = parseIdea(formData);
-  if (!input.title || !input.slug) throw new Error("Title is required to create an idea.");
+  const input = parseNote(formData);
+  if (!input.title || !input.slug) throw new Error("Title is required to create a note.");
 
-  const post = await (await getStore()).createPost({ ...input, kind: "idea", layout: null });
-  redirect(`/admin/ideas/${post.id}`);
+  const post = await (await getStore()).createPost({ ...input, kind: "note", layout: null });
+  redirect(`/admin/notes/${post.id}`);
 }
 
-export async function updateIdea(id: string, formData: FormData): Promise<void> {
+export async function updateNote(id: string, formData: FormData): Promise<void> {
   await requireOwner();
-  const input = parseIdea(formData);
+  const input = parseNote(formData);
   if (!input.title || !input.slug) throw new Error("Title is required.");
 
   await (await getStore()).updatePost(id, input);
-  redirect(`/admin/ideas/${id}`);
+  redirect(`/admin/notes/${id}`);
 }
 
-export async function deleteIdea(id: string, _formData: FormData): Promise<void> {
+export async function deleteNote(id: string, _formData: FormData): Promise<void> {
   await requireOwner();
   await (await getStore()).deletePost(id);
-  redirect("/admin/ideas");
+  redirect("/admin/notes");
 }

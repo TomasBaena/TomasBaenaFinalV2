@@ -12,7 +12,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 export const userRole = pgEnum("user_role", ["owner", "reader"]);
-export const postKind = pgEnum("post_kind", ["project", "idea", "picture"]);
+export const postKind = pgEnum("post_kind", ["project", "note", "picture"]);
 export const postStatus = pgEnum("post_status", ["draft", "published"]);
 export const commentStatus = pgEnum("comment_status", ["pending", "approved", "spam"]);
 

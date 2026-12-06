@@ -19,7 +19,10 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Tomas Baena",
+  title: {
+    default: "Tomas Baena",
+    template: "%s — Tomas Baena",
+  },
   description: "Projects, notes, and pictures.",
 };
 

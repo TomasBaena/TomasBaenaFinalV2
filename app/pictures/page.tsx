@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getStore } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Pictures",
+  description: "Photographs and visual notes.",
+};
 
 export default function PicturesPage() {
   return (

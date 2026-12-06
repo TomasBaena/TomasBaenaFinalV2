@@ -1,4 +1,4 @@
-export type PostKind = "project" | "idea" | "picture";
+export type PostKind = "project" | "note" | "picture";
 export type PostStatus = "draft" | "published";
 
 export interface Media {
