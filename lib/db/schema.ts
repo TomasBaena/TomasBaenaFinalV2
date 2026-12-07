@@ -70,9 +70,7 @@ export const posts = pgTable(
     layout: text("layout"),
     status: postStatus("status").notNull().default("draft"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
-    authorId: uuid("author_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "restrict" }),
+    authorId: uuid("author_id").references(() => users.id, { onDelete: "set null" }),
     coverMediaId: uuid("cover_media_id").references(() => media.id, { onDelete: "set null" }),
     createdAt: now(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
