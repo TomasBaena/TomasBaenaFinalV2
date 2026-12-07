@@ -201,36 +201,19 @@ function Planet({
   position: [number, number, number];
   scale: [number, number, number];
 }) {
-  const texture = useMemo(() => {
-    const size = 256;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d")!;
-    const h = size / 2;
-    // Soft atmosphere glow.
-    const glow = ctx.createRadialGradient(h, h, h * 0.55, h, h, h);
-    glow.addColorStop(0, "rgba(129, 92, 246, 0.35)");
-    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, size, size);
-    // Planet body lit from the top-left.
-    const body = ctx.createRadialGradient(h * 0.3, h * 0.3, h * 0.05, h, h, h * 0.98);
-    body.addColorStop(0, "#b8c4ff");
-    body.addColorStop(0.35, "#4c3f91");
-    body.addColorStop(0.75, "#0a0618");
-    body.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = body;
-    ctx.beginPath();
-    ctx.arc(h, h, h * 0.95, 0, Math.PI * 2);
-    ctx.fill();
-    return new CanvasTexture(canvas);
-  }, []);
-
   return (
-    <sprite position={position} scale={scale}>
-      <spriteMaterial map={texture} transparent depthWrite={false} fog={false} />
-    </sprite>
+    <group position={position} scale={scale}>
+      {/* Atmosphere halo */}
+      <mesh scale={1.35}>
+        <sphereGeometry args={[1, 48, 48]} />
+        <meshBasicMaterial color="#7c3aed" transparent opacity={0.15} depthWrite={false} />
+      </mesh>
+      {/* Planet body, lit by the scene lights */}
+      <mesh>
+        <sphereGeometry args={[1, 64, 64]} />
+        <meshStandardMaterial color="#8b5cf6" roughness={0.95} metalness={0} />
+      </mesh>
+    </group>
   );
 }
 
@@ -535,14 +518,12 @@ export default function ShoeViewer() {
         <Lightformer intensity={1.5} position={[0, 2, 7]} scale={[5, 3, 1]} />
       </Environment>
 
-      <fog attach="fog" args={["#030111", 8, 30]} />
-
       <Nebula position={[8, 2, -18]} scale={[18, 18, 1]} color="#6d28d9" opacity={0.16} />
       <Nebula position={[-9, 1, -20]} scale={[22, 22, 1]} color="#3730a3" opacity={0.15} />
       <Nebula position={[2, 5, -16]} scale={[16, 16, 1]} color="#155e75" opacity={0.12} />
       {/* Milky Way band */}
       <Nebula position={[-4, 4, -22]} scale={[28, 9, 1]} color="#8b5cf6" opacity={0.1} rotation={0.5} />
-      <Planet position={[-7, 1.5, -24]} scale={[5, 5, 1]} />
+      <Planet position={[-3.5, 2.2, -20]} scale={[2.5, 2.5, 2.5]} />
 
         <Scene insideRef={insideRef} focusIndex={focusIndex} />
 
