@@ -127,7 +127,7 @@ Sketch, to be finalised with the ORM/migration tool:
 
 | # | Decision | Consequences |
 |---|---|---|
-| D3 | **Cloudflare Workers via OpenNext + Neon Postgres + R2** | Next.js runs through the OpenNext adapter (accepted risk: some Next features lag). Database is Postgres, not D1, so portability survives. |
+| D3 | **Cloudflare Workers via vinext + Neon Postgres + R2** | Next.js runs through vinext (Vite-based Next.js reimplementation, Cloudflare's current default; accepted risk: some Next features lag). Database is Postgres, not D1, so portability survives. |
 | D5 | **Cloudflare R2** for media, following D3 | Zero egress. Presigned uploads from the admin; objects served through a custom domain. |
 
 Runtime consequences:

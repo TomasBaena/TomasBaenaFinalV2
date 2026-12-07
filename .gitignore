@@ -43,3 +43,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# vinext / cf tooling
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/
+.agents/
+.claude/
+skills-lock.json
