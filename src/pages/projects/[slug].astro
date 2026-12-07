@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getStore } from "../../lib/content";
+
+const { slug } = Astro.params;
+const post = await (await getStore()).getPostBySlug(slug ?? "");
+
+if (!post || post.kind !== "project" || post.status !== "published") {
+  return new Response(
+    '<!doctype html><meta charset="utf-8"><title>Not found — Tomas Baena</title><body style="font-family:system-ui;background:#0a0a0a;color:#ededed;display:grid;place-items:center;min-height:100vh"><div><h1 style="font-size:2rem;margin:0">Not found</h1><p><a href="/projects" style="color:#a78bfa">← All projects</a></p></div>',
+    { status: 404, headers: { "Content-Type": "text/html" } },
+  );
+}
+
+const description = post.summary || "A project.";
+---
+
+<Base title={post.title} description={description}>
+  <main class="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16">
+    <header class="flex flex-col gap-3">
+      <a href="/projects" class="text-sm text-neutral-500 hover:underline">← All projects</a>
+      <h1 class="text-3xl font-semibold tracking-tight">{post.title}</h1>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400">{post.summary}</p>
+    </header>
+
+    {
+      post.project && (
+        <dl class="grid grid-cols-[6rem_1fr] gap-y-2 text-sm">
+          {post.project.role && (
+            <>
+              <dt class="text-neutral-500">Role</dt>
+              <dd>{post.project.role}</dd>
+            </>
+          )}
+          <dt class="text-neutral-500">Stack</dt>
+          <dd>{post.project.stack.join(", ")}</dd>
+          {post.project.liveUrl && (
+            <>
+              <dt class="text-neutral-500">Live</dt>
+              <dd><a class="underline" href={post.project.liveUrl}>{post.project.liveUrl}</a></dd>
+            </>
+          )}
+          {post.project.repoUrl && (
+            <>
+              <dt class="text-neutral-500">Repo</dt>
+              <dd><a class="underline" href={post.project.repoUrl}>{post.project.repoUrl}</a></dd>
+            </>
+          )}
+        </dl>
+      )
+    }
+
+    <article class="whitespace-pre-wrap leading-relaxed text-neutral-800 dark:text-neutral-200">
+      {post.body}
+    </article>
+  </main>
+</Base>

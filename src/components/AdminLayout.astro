@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <div class="mx-auto flex max-w-4xl flex-col gap-8 px-6 py-10">
+    <nav class="flex items-center gap-6 border-b border-neutral-200 pb-4 text-sm dark:border-neutral-800">
+      <a href="/admin" class="font-medium">Admin</a>
+      <a href="/admin/projects" class="text-neutral-600 hover:underline dark:text-neutral-400">Projects</a>
+      <a href="/admin/notes" class="text-neutral-600 hover:underline dark:text-neutral-400">Notes</a>
+      <a href="/admin/photos" class="text-neutral-600 hover:underline dark:text-neutral-400">Photos</a>
+      <a href="/admin/media" class="text-neutral-600 hover:underline dark:text-neutral-400">Media</a>
+      <a href="/" class="ml-auto text-neutral-600 hover:underline dark:text-neutral-400">View site</a>
+      <form method="POST" action="/api/logout">
+        <button type="submit" class="text-neutral-600 hover:underline dark:text-neutral-400">Sign out</button>
+      </form>
+    </nav>
+    <slot />
+  </div>
+</Base>

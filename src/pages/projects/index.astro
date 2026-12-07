@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getStore } from "../../lib/content";
+
+const store = await getStore();
+const projects = await store.listPosts({ kind: "project", status: "published" });
+---
+
+<Base title="Projects" description="Things I've built.">
+  <main class="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-16">
+    <h1 class="text-2xl font-semibold tracking-tight">Projects</h1>
+
+    {
+      projects.length === 0 ? (
+        <p class="text-neutral-500">Nothing published yet.</p>
+      ) : (
+        <ul class="flex flex-col gap-8">
+          {projects.map((post) => (
+            <li class="flex flex-col gap-1">
+              <a href={`/projects/${post.slug}`} class="text-lg font-medium hover:underline">
+                {post.title}
+              </a>
+              <p class="text-neutral-600 dark:text-neutral-400">{post.summary}</p>
+              {post.tags.length > 0 && (
+                <p class="text-sm text-neutral-500">{post.tags.join(" · ")}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Base>

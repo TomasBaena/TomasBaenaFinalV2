@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getStore } from "../../lib/content";
+import { formatDate } from "../../lib/format";
+
+const store = await getStore();
+const notes = await store.listPosts({ kind: "note", status: "published" });
+---
+
+<Base title="Notes" description="Short thoughts, links, and half-finished ideas.">
+  <main class="min-h-dvh bg-neutral-950 text-neutral-100">
+    <div class="mx-auto flex max-w-2xl flex-col gap-14 px-6 py-24">
+      <nav class="flex items-center gap-2 text-sm text-neutral-500">
+        <a href="/" class="transition-colors hover:text-neutral-200">Home</a>
+        <span>/</span>
+        <span class="text-neutral-300">Notes</span>
+      </nav>
+
+      <header class="flex flex-col gap-4">
+        <h1 class="font-serif text-5xl leading-none tracking-tight">Notes</h1>
+        <p class="max-w-md text-neutral-400">
+          Short thoughts, links, and half-finished ideas — kept in one place.
+        </p>
+      </header>
+
+      {
+        notes.length === 0 ? (
+          <p class="rounded-xl border border-neutral-800 px-5 py-12 text-center text-sm text-neutral-500">
+            Nothing published yet.
+          </p>
+        ) : (
+          <ol class="flex flex-col">
+            {notes.map((post) => (
+              <li>
+                <a
+                  href={`/notes/${post.slug}`}
+                  class="group flex flex-col gap-3 border-b border-neutral-900 py-8 transition-colors hover:border-violet-500/40"
+                >
+                  <div class="flex items-baseline justify-between gap-6">
+                    <h2 class="font-serif text-2xl leading-snug tracking-tight transition-colors group-hover:text-violet-200">
+                      {post.title}
+                    </h2>
+                    <time class="shrink-0 text-xs text-neutral-500" datetime={post.publishedAt ?? undefined}>
+                      {formatDate(post.publishedAt)}
+                    </time>
+                  </div>
+
+                  {post.summary && (
+                    <p class="max-w-xl text-sm leading-relaxed text-neutral-400">{post.summary}</p>
+                  )}
+
+                  {post.tags.length > 0 && (
+                    <ul class="flex flex-wrap gap-2">
+                      {post.tags.map((tag) => (
+                        <li class="rounded-full border border-neutral-800 px-2.5 py-0.5 text-xs text-neutral-400">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </main>
+</Base>

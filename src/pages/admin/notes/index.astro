@@ -1,0 +1,59 @@
+---
+import AdminLayout from "../../../components/AdminLayout.astro";
+import { getStore } from "../../../lib/content";
+
+const posts = await (await getStore()).listPosts({ kind: "note" });
+---
+
+<AdminLayout>
+  <section class="flex flex-col gap-6">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-semibold tracking-tight">Notes</h1>
+      <a
+        href="/admin/notes/new"
+        class="rounded bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white dark:bg-neutral-100 dark:text-neutral-900"
+      >
+        New note
+      </a>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="text-neutral-500">No notes yet.</p>
+      ) : (
+        <table class="w-full text-left text-sm">
+          <thead class="text-neutral-500">
+            <tr class="border-b border-neutral-200 dark:border-neutral-800">
+              <th class="py-2 pr-6 font-medium">Title</th>
+              <th class="py-2 pr-6 font-medium">Slug</th>
+              <th class="py-2 pr-6 font-medium">Status</th>
+              <th class="py-2 pr-6 font-medium">Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            {posts.map((post) => (
+              <tr class="border-b border-neutral-100 dark:border-neutral-900">
+                <td class="py-2 pr-6">
+                  <a href={`/admin/notes/${post.id}`} class="block max-w-[18rem] truncate hover:underline">
+                    {post.title}
+                  </a>
+                </td>
+                <td class="py-2 pr-6 text-neutral-500">{post.slug}</td>
+                <td class="py-2 pr-6">
+                  <span
+                    class={post.status === "published"
+                      ? "rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+                      : "rounded bg-neutral-100 px-1.5 py-0.5 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"}
+                  >
+                    {post.status}
+                  </span>
+                </td>
+                <td class="py-2 pr-6 text-neutral-500">{post.updatedAt.slice(0, 10)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </section>
+</AdminLayout>

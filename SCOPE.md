@@ -3,7 +3,7 @@
 Personal portfolio site **and content platform**: projects, ideas, pictures, and a way
 to get in touch. Visitors read; the owner writes through an admin UI.
 
-Stack: **Next.js (App Router) + TypeScript**, with a database, authentication, and a
+Stack: **Astro + TypeScript**, with a database, authentication, and a
 CMS UI. Exact providers are **OPEN** (§7) — this document records requirements and
 the decisions they force, not a stack chosen on the owner's behalf.
 
@@ -127,15 +127,14 @@ Sketch, to be finalised with the ORM/migration tool:
 
 | # | Decision | Consequences |
 |---|---|---|
-| D3 | **Cloudflare Workers via vinext + Neon Postgres + R2** | Next.js runs through vinext (Vite-based Next.js reimplementation, Cloudflare's current default; accepted risk: some Next features lag). Database is Postgres, not D1, so portability survives. |
+| D3 | **Cloudflare Workers via Astro + D1 + R2** | Astro deploys through the `@astrojs/cloudflare` adapter (Vite-based). Database is Cloudflare D1 (SQLite) — chosen over Postgres to keep the whole stack inside Cloudflare. |
 | D5 | **Cloudflare R2** for media, following D3 | Zero egress. Presigned uploads from the admin; objects served through a custom domain. |
 
 Runtime consequences:
 
-- ORM: Drizzle on the Postgres driver, migrations versioned and run in CI.
-- Workers have no TCP sockets, so Postgres is reached through Neon's HTTP driver.
-- Deploy: Workers Builds from this repo. Static asset requests are free and unmetered;
-  the 100k/day Worker request limit applies only to dynamic requests.
+- ORM: Drizzle on the D1 (SQLite) driver; migrations are versioned SQL under `drizzle/`.
+- D1 is a Worker binding (`env.DB`) reached through `cloudflare:workers` — no external database.
+- Deploy: `astro build` + `wrangler deploy`; one Worker serves both static assets and dynamic routes.
 - Cloudflare Access in front of `/admin` as a second lock (free ≤ 50 users) — the
   app-level session and role check is still mandatory.
 - Turnstile on the contact form now and on comments later.

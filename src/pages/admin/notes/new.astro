@@ -1,0 +1,11 @@
+---
+import AdminLayout from "../../../components/AdminLayout.astro";
+import NoteForm from "../../../components/admin/NoteForm.astro";
+---
+
+<AdminLayout>
+  <section class="flex flex-col gap-6">
+    <h1 class="text-2xl font-semibold tracking-tight">New note</h1>
+    <NoteForm action="/api/admin/notes/create" />
+  </section>
+</AdminLayout>

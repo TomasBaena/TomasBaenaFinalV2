@@ -1,0 +1,11 @@
+{
+  "name": "tomasbaena-astro-poc",
+  "compatibility_date": "2026-12-07",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tomasbaena-final-v2-db",
+      "database_id": "189e2c07-b9c6-4be6-9e26-dabef26f0ecc"
+    }
+  ]
+}

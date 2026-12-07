@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getStore } from "../../lib/content";
+import { formatDate } from "../../lib/format";
+
+const store = await getStore();
+const albums = await store.listPosts({ kind: "picture", status: "published" });
+---
+
+<Base title="Photos" description="Photographs and visual notes.">
+  <main class="min-h-dvh bg-neutral-950 text-neutral-100">
+    <div class="mx-auto flex max-w-4xl flex-col gap-14 px-6 py-24">
+      <nav class="flex items-center gap-2 text-sm text-neutral-500">
+        <a href="/" class="transition-colors hover:text-neutral-200">Home</a>
+        <span>/</span>
+        <span class="text-neutral-300">Photos</span>
+      </nav>
+
+      <header class="flex flex-col gap-4">
+        <h1 class="font-serif text-5xl leading-none tracking-tight">Photos</h1>
+      </header>
+
+      {
+        albums.length === 0 ? (
+          <p class="rounded-xl border border-neutral-800 px-5 py-12 text-center text-sm text-neutral-500">
+            No albums yet.
+          </p>
+        ) : (
+          <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+            {albums.map((post) =>
+              post.picture ? (
+                <li>
+                  <a href={`/photos/${post.slug}`} class="group relative block">
+                    <div class="absolute -inset-1 -rotate-3 rounded-xl border border-neutral-800 bg-neutral-900/60" />
+                    <div class="absolute -inset-1 rotate-2 rounded-xl border border-neutral-800 bg-neutral-900/60" />
+
+                    <div class="relative overflow-hidden rounded-lg border border-neutral-900">
+                      <img
+                        src={post.picture.cover.url}
+                        alt={post.picture.cover.alt}
+                        width={post.picture.cover.width}
+                        height={post.picture.cover.height}
+                        class="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/25 to-transparent" />
+                      <div class="absolute inset-x-0 bottom-0 p-4">
+                        <h2 class="font-serif text-lg leading-tight text-white">{post.title}</h2>
+                        <p class="mt-1 text-xs text-neutral-300">
+                          {[post.picture.location, formatDate(post.picture.takenAt)].filter(Boolean).join(" · ")}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span class="absolute right-3 top-3 rounded-full border border-white/10 bg-neutral-950/80 px-2.5 py-0.5 text-xs text-neutral-200 backdrop-blur">
+                      {post.picture.photos.length} {post.picture.photos.length === 1 ? "photo" : "photos"}
+                    </span>
+
+                    <span class="absolute left-3 top-3 text-xs font-medium text-violet-200 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      View album →
+                    </span>
+                  </a>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        )
+      }
+    </div>
+  </main>
+</Base>

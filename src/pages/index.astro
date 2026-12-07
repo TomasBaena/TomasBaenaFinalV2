@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import ShoeViewer from "../components/shoe-viewer";
+---
+
+<Base title="Tomas Baena">
+  <main class="h-dvh w-full overflow-hidden bg-neutral-950">
+    <section class="relative h-full w-full">
+      <div class="absolute inset-0">
+        <ShoeViewer client:load />
+      </div>
+    </section>
+  </main>
+</Base>

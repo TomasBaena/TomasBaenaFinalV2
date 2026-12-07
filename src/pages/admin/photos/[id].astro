@@ -1,0 +1,42 @@
+---
+import AdminLayout from "../../../components/AdminLayout.astro";
+import PictureForm from "../../../components/admin/PictureForm.astro";
+import { PhotoSorter } from "../../../components/admin/PhotoSorter";
+import { getStore } from "../../../lib/content";
+
+const { id } = Astro.params;
+const store = await getStore();
+const post = await store.getPostById(id ?? "");
+const allMedia = await store.listMedia();
+
+if (!post || post.kind !== "picture" || !post.picture) {
+  return new Response("Not found", { status: 404 });
+}
+---
+
+<AdminLayout>
+  <section class="flex flex-col gap-8">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-semibold tracking-tight">Edit album</h1>
+      <a href={`/photos/${post.slug}`} class="text-sm text-neutral-500 hover:underline">View on site →</a>
+    </div>
+
+    <PictureForm action="/api/admin/photos/update" post={post} media={allMedia} />
+
+    <div class="flex flex-col gap-3">
+      <h2 class="text-sm font-medium uppercase tracking-wide text-neutral-500">Photos</h2>
+      <PhotoSorter
+        client:load
+        postId={post.id}
+        photos={post.picture.photos}
+        coverId={post.picture.cover.id}
+        allMedia={allMedia}
+      />
+    </div>
+
+    <form method="POST" action="/api/admin/photos/delete" class="border-t border-neutral-200 pt-5 dark:border-neutral-800">
+      <input type="hidden" name="id" value={post.id} />
+      <button type="submit" class="text-sm text-red-600 hover:underline dark:text-red-400">Delete this album</button>
+    </form>
+  </section>
+</AdminLayout>

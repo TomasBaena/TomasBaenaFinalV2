@@ -1,0 +1,65 @@
+---
+import type { Media, Post } from "../../lib/content/types";
+import { inputClass, selectClass, buttonClass } from "../../lib/ui";
+
+interface Props {
+  action: string;
+  post?: Post;
+  media: Media[];
+}
+
+const { action, post, media } = Astro.props;
+---
+
+<form method="POST" action={action} class="flex flex-col gap-5">
+  {post && <input type="hidden" name="id" value={post.id} />}
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="flex flex-col gap-1 text-sm">
+      <span class="text-neutral-500">Title</span>
+      <input name="title" required value={post?.title ?? ""} class={inputClass} />
+    </label>
+    <label class="flex flex-col gap-1 text-sm">
+      <span class="text-neutral-500">Slug (blank = from title)</span>
+      <input name="slug" value={post?.slug ?? ""} class={inputClass} />
+    </label>
+  </div>
+
+  <label class="flex flex-col gap-1 text-sm">
+    <span class="text-neutral-500">Cover</span>
+    <select name="coverMediaId" required class={selectClass}>
+      <option value="" disabled selected={!post?.picture?.cover.id}>Choose a cover</option>
+      {media.map((item) => (
+        <option value={item.id} selected={post?.picture?.cover.id === item.id}>
+          {item.alt || item.storageKey}
+        </option>
+      ))}
+    </select>
+    <span class="text-xs text-neutral-500">
+      No uploads yet — add images on the <a href="/admin/media" class="underline">Media</a> page.
+    </span>
+  </label>
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <label class="flex flex-col gap-1 text-sm">
+      <span class="text-neutral-500">Taken on</span>
+      <input type="date" name="takenAt" value={post?.picture?.takenAt?.slice(0, 10) ?? ""} class={inputClass} />
+    </label>
+    <label class="flex flex-col gap-1 text-sm">
+      <span class="text-neutral-500">Location</span>
+      <input name="location" value={post?.picture?.location ?? ""} class={inputClass} />
+    </label>
+    <label class="flex flex-col gap-1 text-sm">
+      <span class="text-neutral-500">Status</span>
+      <select name="status" class={selectClass}>
+        <option value="draft" selected={!post || post.status === "draft"}>draft</option>
+        <option value="published" selected={post?.status === "published"}>published</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <button type="submit" class={buttonClass}>Save</button>
+    <a href="/admin/photos" class="text-sm text-neutral-500 hover:underline">Cancel</a>
+  </div>
+</form>
