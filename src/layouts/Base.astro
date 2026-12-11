@@ -14,6 +14,8 @@ interface Props {
 
 const { title = "Tomas Baena", description = "Projects, notes, and photos." } = Astro.props;
 const fullTitle = title === "Tomas Baena" ? title : `${title} — Tomas Baena`;
+const isHome = Astro.url.pathname === "/";
+const crumb = Astro.url.pathname.split("/").filter(Boolean)[0] ?? "";
 ---
 
 <!doctype html>
@@ -28,6 +30,22 @@ const fullTitle = title === "Tomas Baena" ? title : `${title} — Tomas Baena`;
     <meta property="og:type" content="website" />
   </head>
   <body class="flex min-h-full flex-col">
+    {
+      !isHome && (
+        <header class="mx-auto flex w-full max-w-3xl items-center px-6 py-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm">
+            <a
+              href="/"
+              class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+            >
+              home
+            </a>
+            <span class="text-neutral-400 dark:text-neutral-600" aria-hidden="true">/</span>
+            <span class="text-neutral-900 dark:text-neutral-100">{crumb}</span>
+          </nav>
+        </header>
+      )
+    }
     <slot />
   </body>
 </html>

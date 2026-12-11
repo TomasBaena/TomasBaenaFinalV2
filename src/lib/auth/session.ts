@@ -68,7 +68,7 @@ export async function createSession(cookies: AstroCookies): Promise<void> {
 }
 
 export function clearSession(cookies: AstroCookies): void {
-  cookies.delete(COOKIE);
+  cookies.delete(COOKIE, { path: "/" });
 }
 
 async function readSession(cookies: AstroCookies): Promise<SessionPayload | null> {

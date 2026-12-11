@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact" description="Get in touch with Tomas.">
+  <main class="min-h-dvh bg-neutral-950 text-neutral-100">
+    <div class="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16">
+      <header class="flex flex-col gap-4">
+        <h1 class="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Contact</h1>
+      </header>
+
+      <form id="contact-form" class="flex flex-col gap-6">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="flex flex-col gap-2">
+            <label for="name" class="text-sm text-neutral-500">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Your name"
+              required
+              class="w-full rounded-lg border border-neutral-700 bg-transparent px-4 py-2.5 transition focus:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-700"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="email" class="text-sm text-neutral-500">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+              class="w-full rounded-lg border border-neutral-700 bg-transparent px-4 py-2.5 transition focus:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-700"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="message" class="text-sm text-neutral-500">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="What's on your mind?"
+            required
+            class="w-full resize-y rounded-lg border border-neutral-700 bg-transparent px-4 py-2.5 transition focus:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-700"
+          ></textarea>
+        </div>
+
+        <!-- Honeypot: hidden from humans, filled by bots. -->
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          class="hidden"
+          aria-hidden="true"
+        />
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button
+            type="submit"
+            class="rounded-lg bg-neutral-100 px-5 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          >
+            Send message
+          </button>
+          <p id="form-status" role="status" aria-live="polite" class="text-sm text-neutral-500"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+
+    const button = form.querySelector("button") as HTMLButtonElement | null;
+    if (button) button.disabled = true;
+    status.textContent = "Sending…";
+
+    try {
+      const res = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.ok && data.ok) {
+        status.textContent = "Thanks — message sent.";
+        form.reset();
+      } else {
+        status.textContent = data.error ?? "Something went wrong. Try again.";
+      }
+    } catch {
+      status.textContent = "Network error — try again.";
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

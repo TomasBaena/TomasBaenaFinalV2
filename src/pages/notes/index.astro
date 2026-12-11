@@ -9,15 +9,9 @@ const notes = await store.listPosts({ kind: "note", status: "published" });
 
 <Base title="Notes" description="Short thoughts, links, and half-finished ideas.">
   <main class="min-h-dvh bg-neutral-950 text-neutral-100">
-    <div class="mx-auto flex max-w-2xl flex-col gap-14 px-6 py-24">
-      <nav class="flex items-center gap-2 text-sm text-neutral-500">
-        <a href="/" class="transition-colors hover:text-neutral-200">Home</a>
-        <span>/</span>
-        <span class="text-neutral-300">Notes</span>
-      </nav>
-
+    <div class="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16">
       <header class="flex flex-col gap-4">
-        <h1 class="font-serif text-5xl leading-none tracking-tight">Notes</h1>
+        <h1 class="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Notes</h1>
         <p class="max-w-md text-neutral-400">
           Short thoughts, links, and half-finished ideas — kept in one place.
         </p>

@@ -160,3 +160,13 @@ export const comments = sqliteTable(
   },
   (table) => [index("comments_post_status_idx").on(table.postId, table.status)],
 );
+
+/** Contact form submissions. */
+export const messages = sqliteTable("messages", {
+  id: text("id").primaryKey().$defaultFn(uuid),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  body: text("body").notNull(),
+  readAt: text("read_at"),
+  createdAt: text("created_at").notNull().$defaultFn(isoNow),
+});
